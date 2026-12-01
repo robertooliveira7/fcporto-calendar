@@ -376,7 +376,22 @@ export const FIXTURES: Match[] = [
     venue: "home",
     status: "scheduled",
     score: null,
-    goals: [],
+    goals: [
+
+      {
+      team: "fc-porto",
+      scorer: "Gabri Veiga",
+      minute: "13",
+      penalty: false,
+     },
+
+     {
+      team: "fc-porto",
+      scorer: "Samu",
+      minute: "17",
+      penalty: false,
+     },
+    ],
     },
 
       {
