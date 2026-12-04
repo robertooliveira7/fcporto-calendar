@@ -22,7 +22,10 @@ async function getLigaPortugalMatchPage(
   const response = await fetch(
     `${LIGA_PORTUGAL_BASE_URL}${path}`,
     {
-      cache: "no-store",
+      // Cache de 1 hora (em vez de "no-store") e limite de tempo,
+      // para não ir ao site da Liga Portugal a cada visita.
+      next: { revalidate: 3600 },
+      signal: AbortSignal.timeout(8000),
     }
   );
 

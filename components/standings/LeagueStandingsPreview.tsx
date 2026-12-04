@@ -9,7 +9,14 @@ export function LeagueStandingsPreview({
   standings,
   limit = 5,
 }: LeagueStandingsPreviewProps) {
- 
+
+  if (standings.length === 0) {
+    return (
+      <p className="rounded-xl border border-dashed border-slate-300 bg-white px-6 py-8 text-sm text-slate-500">
+        Classificação temporariamente indisponível. Tenta novamente dentro de instantes.
+      </p>
+    );
+  }
 
   const visibleStandings = standings.slice(0, limit);
 

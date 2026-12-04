@@ -7,6 +7,14 @@ type ChampionsStandingsPreviewProps = {
 export function ChampionsStandingsPreview({
   standings,
 }: ChampionsStandingsPreviewProps) {
+  if (standings.length === 0) {
+    return (
+      <p className="rounded-xl border border-dashed border-slate-300 bg-white px-6 py-8 text-sm text-slate-500">
+        Classificação temporariamente indisponível. Tenta novamente dentro de instantes.
+      </p>
+    );
+  }
+
   const portoIndex = standings.findIndex((standing) =>
     ["FC Porto", "Porto"].includes(standing.team)
   );

@@ -39,7 +39,7 @@ function mapFootballDataStatus(status: string): MatchStatus {
   }
 }
 
-export async function getLigaStandings(): Promise<Standing[]> {
+async function fetchLigaStandings(): Promise<Standing[]> {
   const response = await fetch(
     `${API_BASE_URL}/competitions/PPL/standings?season=2026`,
     {
@@ -81,6 +81,34 @@ export async function getLigaStandings(): Promise<Standing[]> {
     goalDifference: row.goalDifference,
     points: row.points,
   }));
+}
+
+/**
+ * As classificações são informação "extra": se a API falhar (por exemplo
+ * com um 429 por excesso de pedidos), devolvemos uma lista vazia em vez de
+ * deixar a página, ou o build, rebentar.
+ */
+async function loadStandingsSafely(
+  label: string,
+  load: () => Promise<Standing[]>
+): Promise<Standing[]> {
+  try {
+    return await load();
+  } catch (error) {
+    console.error(`[football-data] ${label} indisponível:`, error);
+    return [];
+  }
+}
+
+export function getLigaStandings(): Promise<Standing[]> {
+  return loadStandingsSafely("Classificação da Liga", fetchLigaStandings);
+}
+
+export function getChampionsStandings(): Promise<Standing[]> {
+  return loadStandingsSafely(
+    "Classificação da Champions",
+    fetchChampionsStandings
+  );
 }
 
 export async function getLigaMatches(): Promise<Match[]> {
@@ -172,7 +200,7 @@ export async function getLigaMatches(): Promise<Match[]> {
   });
 }
 
-export async function getChampionsStandings(): Promise<Standing[]> {
+async function fetchChampionsStandings(): Promise<Standing[]> {
   const response = await fetch(
     `${API_BASE_URL}/competitions/CL/standings?season=2026`,
     {
