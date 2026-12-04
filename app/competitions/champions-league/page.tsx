@@ -3,6 +3,8 @@ import { ChampionsStandingsPreview } from "@/components/standings/ChampionsStand
 import { getChampionsStandings } from "@/services/football-data";
 import { getChampionsFixtures } from "@/services/matches";
 
+export const dynamic = "force-dynamic";
+
 export default async function ChampionsLeaguePage() {
   const [standings, championsFixtures] = await Promise.all([
     getChampionsStandings(),
