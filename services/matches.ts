@@ -33,21 +33,94 @@ async function withManualFallback(
   }
 }
 
+/**
+ * Procura, nos dados manuais, o jogo que corresponde a um jogo da API.
+ *
+ * Um jogo corresponde se tiver a mesma ronda e o mesmo local (casa/fora).
+ * Se houver vários candidatos (por exemplo a ida e a volta de uma
+ * eliminatória), escolhe-se o que tiver a data mais próxima. Se continuar
+ * a haver dúvida, não se junta nada: é preferível mostrar o jogo da API
+ * sem dados manuais a juntar golos ou estádio de outro jogo.
+ */
+function findManualMatch(
+  automaticMatch: Match,
+  manualMatches: Match[],
+  usedManualIds: Set<string>
+): Match | undefined {
+  const candidates = manualMatches.filter(
+    (manualMatch) =>
+      !usedManualIds.has(manualMatch.id) &&
+      manualMatch.round === automaticMatch.round &&
+      manualMatch.venue === automaticMatch.venue
+  );
+
+  if (candidates.length <= 1) {
+    return candidates[0];
+  }
+
+  if (!automaticMatch.date) {
+    return undefined;
+  }
+
+  const automaticTime = new Date(automaticMatch.date).getTime();
+
+  const ranked = candidates
+    .flatMap((manualMatch) =>
+      manualMatch.date
+        ? [
+            {
+              manualMatch,
+              distance: Math.abs(
+                new Date(manualMatch.date).getTime() - automaticTime
+              ),
+            },
+          ]
+        : []
+    )
+    .sort((a, b) => a.distance - b.distance);
+
+  if (ranked.length === 0) {
+    return undefined;
+  }
+
+  if (ranked.length > 1 && ranked[0].distance === ranked[1].distance) {
+    return undefined;
+  }
+
+  return ranked[0].manualMatch;
+}
+
 function mergeAutomaticMatchesWithManualData(
   automaticMatches: Match[],
   competition: Competition
 ): Match[] {
   const manualMatches = getManualMatches(competition);
+  const usedManualIds = new Set<string>();
 
   return automaticMatches.map((automaticMatch) => {
-    const manualMatch = manualMatches.find(
-      (manualMatch) =>
-        manualMatch.round === automaticMatch.round
+    const manualMatch = findManualMatch(
+      automaticMatch,
+      manualMatches,
+      usedManualIds
     );
 
     if (!manualMatch) {
+      const hasSameRound = manualMatches.some(
+        (candidate) =>
+          !usedManualIds.has(candidate.id) &&
+          candidate.round === automaticMatch.round
+      );
+
+      if (hasSameRound) {
+        console.warn(
+          `[fixtures] Jogo da API sem correspondência manual (${competition}, ${automaticMatch.round}, ${automaticMatch.opponent}). Confirma o local e a data nos dados manuais.`
+        );
+      }
+
       return automaticMatch;
     }
+
+    usedManualIds.add(manualMatch.id);
 
     return {
       ...automaticMatch,

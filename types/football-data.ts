@@ -33,6 +33,7 @@ export type FootballDataMatch = {
   utcDate: string;
   status: string;
   matchday: number | null;
+  stage?: string;
   homeTeam: FootballDataTeam;
   awayTeam: FootballDataTeam;
   score: {

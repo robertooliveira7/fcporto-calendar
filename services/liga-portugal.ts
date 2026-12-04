@@ -125,23 +125,82 @@ export function parseTacaLigaMatchPage(
   };
 }
 
-function buildTacaLigaDate(
+const LISBON_TIME_ZONE = "Europe/Lisbon";
+
+/**
+ * Diferença, em minutos, entre a hora de Lisboa e UTC num dado instante:
+ * 0 no inverno e 60 no verão.
+ */
+function getLisbonOffsetInMinutes(date: Date): number {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: LISBON_TIME_ZONE,
+    hourCycle: "h23",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+  }).formatToParts(date);
+
+  const value = (type: Intl.DateTimeFormatPartTypes) =>
+    Number(parts.find((part) => part.type === type)?.value);
+
+  const lisbonAsUtc = Date.UTC(
+    value("year"),
+    value("month") - 1,
+    value("day"),
+    value("hour"),
+    value("minute"),
+    value("second")
+  );
+
+  return Math.round((lisbonAsUtc - date.getTime()) / 60000);
+}
+
+/**
+ * Converte uma data e hora locais de Lisboa para um instante UTC (ISO),
+ * tendo em conta a hora de verão.
+ */
+export function lisbonLocalTimeToUtcIso(
+  year: number,
+  month: number,
+  day: number,
+  hour: number,
+  minute: number
+): string {
+  const localAsUtc = Date.UTC(year, month - 1, day, hour, minute);
+
+  const offset = getLisbonOffsetInMinutes(new Date(localAsUtc));
+  let utc = localAsUtc - offset * 60000;
+
+  // Junto à mudança de hora o desvio pode ser diferente no instante final.
+  const adjustedOffset = getLisbonOffsetInMinutes(new Date(utc));
+
+  if (adjustedOffset !== offset) {
+    utc = localAsUtc - adjustedOffset * 60000;
+  }
+
+  return new Date(utc).toISOString().replace(".000Z", "Z");
+}
+
+export function buildTacaLigaDate(
   dateLabel: string,
   time: string
 ): string | null {
-  const monthMap: Record<string, string> = {
-    jan: "01",
-    fev: "02",
-    mar: "03",
-    abr: "04",
-    mai: "05",
-    jun: "06",
-    jul: "07",
-    ago: "08",
-    set: "09",
-    out: "10",
-    nov: "11",
-    dez: "12",
+  const monthMap: Record<string, number> = {
+    jan: 1,
+    fev: 2,
+    mar: 3,
+    abr: 4,
+    mai: 5,
+    jun: 6,
+    jul: 7,
+    ago: 8,
+    set: 9,
+    out: 10,
+    nov: 11,
+    dez: 12,
   };
 
   const dateMatch = dateLabel.match(
@@ -156,18 +215,27 @@ function buildTacaLigaDate(
     return null;
   }
 
-  const day = dateMatch[1].padStart(2, "0");
   const month = monthMap[dateMatch[2].toLowerCase()];
-  const year = dateMatch[3] ?? "2026";
 
   if (!month) {
     return null;
   }
 
-  const hour = timeMatch[1].padStart(2, "0");
-  const minute = timeMatch[2];
+  // Se o texto não trouxer o ano, usamos o da época 2026/27:
+  // de julho a dezembro é 2026 e de janeiro a junho é 2027.
+  const year = dateMatch[3]
+    ? Number(dateMatch[3])
+    : month >= 7
+      ? 2026
+      : 2027;
 
-  return `${year}-${month}-${day}T${hour}:${minute}:00+00:00`;
+  return lisbonLocalTimeToUtcIso(
+    year,
+    month,
+    Number(dateMatch[1]),
+    Number(timeMatch[1]),
+    Number(timeMatch[2])
+  );
 }
 
 export async function getTacaLigaMatch(): Promise<Match> {

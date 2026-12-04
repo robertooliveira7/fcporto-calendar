@@ -1,4 +1,5 @@
 import type {
+  FootballDataMatch,
   FootballDataMatchesResponse,
   FootballDataStandingsResponse,
 } from "@/types/football-data";
@@ -17,6 +18,31 @@ function getApiToken() {
   }
 
   return token;
+}
+
+// Na fase a eliminar, o nome da ronda vem da fase ("stage") do jogo,
+// e não do número da jornada, para os dois jogos de cada eliminatória
+// ficarem com o mesmo nome (a ida e a volta distinguem-se pelo local).
+const CHAMPIONS_KNOCKOUT_ROUNDS: Record<string, string> = {
+  PLAYOFFS: "Play-off",
+  LAST_16: "Oitavos de final",
+  QUARTER_FINALS: "Quartos de final",
+  SEMI_FINALS: "Meias-finais",
+  FINAL: "Final",
+};
+
+function getChampionsRound(match: FootballDataMatch): string {
+  const knockoutRound = match.stage
+    ? CHAMPIONS_KNOCKOUT_ROUNDS[match.stage]
+    : undefined;
+
+  if (knockoutRound) {
+    return knockoutRound;
+  }
+
+  return match.matchday
+    ? `Jornada ${match.matchday}`
+    : "Liga dos Campeões";
 }
 
 function mapFootballDataStatus(status: string): MatchStatus {
@@ -293,9 +319,7 @@ export async function getChampionsMatches(): Promise<Match[]> {
 
       competition: "champions-league",
 
-      round: match.matchday
-        ? `Jornada ${match.matchday}`
-        : "Liga dos Campeões",
+      round: getChampionsRound(match),
 
       date: match.utcDate,
 
