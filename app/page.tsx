@@ -1,5 +1,3 @@
-
-import { CompetitionStageProgress } from "@/components/competitions/CompetitionStageProgress";
 import { CompetitionProgress } from "@/components/competitions/CompetitionProgress";
 import { SubscribeCalendarButton } from "@/components/calendar/SubscribeCalendarButton";
 import { MatchCard } from "@/components/match/MatchCard";
@@ -7,12 +5,13 @@ import { NextMatch } from "@/components/match/NextMatch";
 import { ExpandableSection } from "@/components/shared/ExpandableSection";
 import { ChampionsStandingsPreview } from "@/components/standings/ChampionsStandingsPreview";
 import { LeagueStandingsPreview } from "@/components/standings/LeagueStandingsPreview";
-import { TACA_PORTUGAL_STAGES } from "@/data/2026-27/taca-portugal";
 import {
   getChampionsStandings,
   getLigaStandings,
 } from "@/services/football-data";
 import { getAllFixtures } from "@/services/matches";
+
+export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
   const [fixtures, ligaStandings, championsStandings] =
@@ -56,6 +55,10 @@ export default async function HomePage() {
 
   const tacaLigaMatches = fixtures.filter(
     (match) => match.competition === "taca-liga"
+  );
+
+  const tacaPortugalMatches = fixtures.filter(
+    (match) => match.competition === "taca-portugal"
   );
 
   return (
@@ -199,9 +202,7 @@ export default async function HomePage() {
               href: "/competitions/taca-portugal",
             }}
           >
-            <CompetitionStageProgress
-              stages={TACA_PORTUGAL_STAGES}
-            />
+            <CompetitionProgress matches={tacaPortugalMatches} />
           </ExpandableSection>
 
           <ExpandableSection
