@@ -404,7 +404,36 @@ export const FIXTURES: Match[] = [
     venue: "away",
     status: "scheduled",
     score: null,
-    goals: [],
+    goals: [
+
+       {
+      team: "fc-porto",
+      scorer: "Gabri Veiga",
+      minute: "47",
+      penalty: false,
+     },
+
+     {
+      team: "fc-porto",
+      scorer: "Borja Sainz",
+      minute: "78",
+      penalty: false,
+     },
+
+     {
+      team: "opponent",
+      scorer: "Léo Jacó",
+      minute: "85",
+      penalty: false,
+     },
+
+     {
+      team: "opponent",
+      scorer: "Wellinton Torrão",
+      minute: "90+8",
+      penalty: false,
+     },
+    ],
   },
   {
     id: "liga-2026-27-j14-fc-porto-estrela-amadora",
