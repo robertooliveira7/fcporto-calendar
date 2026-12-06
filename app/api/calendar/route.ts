@@ -1,4 +1,3 @@
-
 import { COMPETITION_LABELS } from "@/constants/competitions";
 import { getAllFixtures } from "@/services/matches";
 import type { Match } from "@/types/match";
@@ -18,12 +17,67 @@ function formatIcsDate(date: string) {
     .replace(/\.\d{3}Z$/, "Z");
 }
 
-function getMatchTitle(match: Match) {
-  if (match.venue !== "away") {
-    return `FC Porto vs ${match.opponent}`;
+/**
+ * A norma do formato (RFC 5545) limita cada linha a 75 bytes.
+ * As linhas mais compridas são partidas, e cada continuação
+ * começa com um espaço.
+ */
+function foldIcsLine(line: string): string {
+  const encoder = new TextEncoder();
+  const chunks: string[] = [];
+
+  let current = "";
+  let currentBytes = 0;
+  let limit = 75;
+
+  for (const char of line) {
+    const charBytes = encoder.encode(char).length;
+
+    if (currentBytes + charBytes > limit) {
+      chunks.push(current);
+      current = "";
+      currentBytes = 0;
+      // O espaço inicial da continuação também conta como 1 byte.
+      limit = 74;
+    }
+
+    current += char;
+    currentBytes += charBytes;
   }
 
-  return `${match.opponent} vs FC Porto`;
+  chunks.push(current);
+
+  return chunks.join("\r\n ");
+}
+
+function getMatchTitle(match: Match) {
+  const title =
+    match.venue !== "away"
+      ? `FC Porto vs ${match.opponent}`
+      : `${match.opponent} vs FC Porto`;
+
+  if (match.status === "postponed") {
+    return `[ADIADO] ${title}`;
+  }
+
+  if (match.status === "cancelled") {
+    return `[CANCELADO] ${title}`;
+  }
+
+  return title;
+}
+
+function getIcsStatus(match: Match) {
+  switch (match.status) {
+    case "cancelled":
+      return "CANCELLED";
+
+    case "postponed":
+      return "TENTATIVE";
+
+    default:
+      return "CONFIRMED";
+  }
 }
 
 function createEvent(match: Match) {
@@ -64,9 +118,11 @@ function createEvent(match: Match) {
     match.stadium
       ? `LOCATION:${escapeIcsText(match.stadium)}`
       : null,
+    `STATUS:${getIcsStatus(match)}`,
     "END:VEVENT",
   ]
-    .filter(Boolean)
+    .filter((line): line is string => Boolean(line))
+    .map(foldIcsLine)
     .join("\r\n");
 }
 

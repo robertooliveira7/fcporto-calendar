@@ -929,7 +929,7 @@ penaltyShootout: {
     ],
     fcPortoCrest: "https://crests.football-data.org/503.png",
     opponentCrest:
-      "https://images.seeklogo.com/logo-png/14/1/usc-paredes-logo-png_seeklogo-146646.png",
+      "/logos/usc-paredes.png",
   },
 
     {
@@ -944,7 +944,7 @@ penaltyShootout: {
     score: null,
     goals: [],
     fcPortoCrest: "https://crests.football-data.org/503.png",
-    opponentCrest: "https://cdn-img.staticzz.com/img/logos/equipas_a_data/4163_logo__20240701152629.png",
+    opponentCrest: "/logos/ud-leiria.png",
   },
 
 ];

@@ -1,10 +1,11 @@
-
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { SITE } from "@/constants/site";
 import { Header } from "@/components/layout/Header";
 import { BackToTop } from "@/components/shared/BackToTop";
 import "./globals.css";
+
+const SITE_URL = "https://fcporto-calendar.vercel.app";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -17,8 +18,16 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: SITE.name,
   description: SITE.description,
+  openGraph: {
+    title: SITE.name,
+    description: SITE.description,
+    siteName: SITE.name,
+    locale: "pt_PT",
+    type: "website",
+  },
 };
 
 export default function RootLayout({
@@ -28,12 +37,10 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang={SITE.locale}
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+      <body className="antialiased">
         <Header />
         {children}
         <BackToTop />
