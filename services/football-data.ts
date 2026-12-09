@@ -183,6 +183,10 @@ async function fetchStandings(
   return totalStandings.table.map((row) => ({
     position: row.position,
     team: row.team.shortName,
+    crest:
+      row.team.id === FC_ALVERCA_ID
+        ? "/logos/alverca.png"
+        : row.team.crest,
     played: row.playedGames,
     wins: row.won,
     draws: row.draw,

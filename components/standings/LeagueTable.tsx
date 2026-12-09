@@ -1,3 +1,4 @@
+
 import type { Standing } from "@/types/standings";
 
 type LeagueTableProps = {
@@ -42,7 +43,28 @@ export function LeagueTable({ standings }: LeagueTableProps) {
                   </td>
 
                   <td className="px-4 py-4 font-medium text-slate-900">
-                    {team.team}
+                    <div className="flex items-center gap-3">
+                      {team.crest ? (
+                        <img
+                          src={team.crest}
+                          alt=""
+                          width={24}
+                          height={24}
+                          loading="lazy"
+                          decoding="async"
+                          className="h-6 w-6 shrink-0 object-contain"
+                        />
+                      ) : (
+                        <span
+                          aria-hidden="true"
+                          className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-slate-100 text-xs font-semibold text-slate-500"
+                        >
+                          {team.team.charAt(0)}
+                        </span>
+                      )}
+
+                      <span>{team.team}</span>
+                    </div>
                   </td>
 
                   <td className="px-3 py-4 text-center">{team.played}</td>

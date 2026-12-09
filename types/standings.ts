@@ -1,6 +1,8 @@
 export type Standing = {
   position: number;
   team: string;
+  /** URL ou caminho do emblema do clube (opcional). */
+  crest?: string;
   played: number;
   wins: number;
   draws: number;
