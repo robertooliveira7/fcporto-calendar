@@ -2,6 +2,8 @@
 import { MatchCard } from "@/components/match/MatchCard";
 import { getTacaLigaFixtures } from "@/services/matches";
 
+export const revalidate = 3600;
+
 export default async function TacaLigaPage() {
   const matches = await getTacaLigaFixtures();
 

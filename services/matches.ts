@@ -1,3 +1,4 @@
+import { unstable_cache } from "next/cache";
 import { FIXTURES } from "@/data/2026-27/fixtures";
 import { getTacaPortugalFixtures } from "@/services/fpf";
 import {
@@ -7,6 +8,14 @@ import {
 import { getTacaLigaMatch } from "@/services/liga-portugal";
 import { mergeAutomaticMatchesWithManualData } from "@/services/merge-matches";
 import type { Competition, Match } from "@/types/match";
+
+// Guardamos em cache durante 1 hora o jogo já lido (um objeto pequeno).
+// Se a leitura falhar, nada fica em cache e usam-se os dados manuais.
+const getCachedTacaLigaMatch = unstable_cache(
+  getTacaLigaMatch,
+  ["taca-liga-match"],
+  { revalidate: 3600 }
+);
 
 function getManualMatches(competition: Competition): Match[] {
   return FIXTURES.filter((match) => match.competition === competition);
@@ -66,7 +75,7 @@ export async function getTacaLigaFixtures(): Promise<Match[]> {
   return withManualFallback(
     "Taça da Liga (ligaportugal.pt)",
     async () => {
-      const automaticMatch = await getTacaLigaMatch();
+      const automaticMatch = await getCachedTacaLigaMatch();
 
       return manualMatches.map((manualMatch) => {
         // Mantemos os dados automáticos dos quartos de final.

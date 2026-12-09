@@ -22,9 +22,9 @@ async function getLigaPortugalMatchPage(
   const response = await fetch(
     `${LIGA_PORTUGAL_BASE_URL}${path}`,
     {
-      // Cache de 1 hora (em vez de "no-store") e limite de tempo,
-      // para não ir ao site da Liga Portugal a cada visita.
-      next: { revalidate: 3600 },
+      // A página tem mais de 2 MB, por isso não cabe na cache de dados do
+      // Next.js. O resultado já lido fica em cache em getTacaLigaFixtures
+      // (services/matches.ts). Aqui só limitamos o tempo de espera.
       signal: AbortSignal.timeout(8000),
     }
   );
