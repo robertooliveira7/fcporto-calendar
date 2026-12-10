@@ -858,7 +858,29 @@ export const FIXTURES: Match[] = [
     venue: "away",
     status: "scheduled",
     score: null,
-    goals: [],
+    goals: [
+
+      {
+      team: "opponent",
+      scorer: "Florian Wirtz",
+      minute: "60",
+      penalty: false,
+     },
+
+     {
+      team: "fc-porto",
+      scorer: "Pepê",
+      minute: "80",
+      penalty: false,
+     },
+
+     {
+      team: "fc-porto",
+      scorer: "Borja Sainz",
+      minute: "89",
+      penalty: false,
+     },
+    ],
   },
   {
     id: "champions-league-2026-27-j7-fc-porto-slavia-praha",
