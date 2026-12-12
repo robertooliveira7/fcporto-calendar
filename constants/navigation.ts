@@ -29,4 +29,18 @@ export const NAVIGATION = [
       },
     ],
   },
+  {
+    label: "Estatísticas",
+    href: "/stats",
+    children: [
+      {
+        label: "Equipa",
+        href: "/stats/team",
+      },
+      {
+        label: "Jogadores",
+        href: "/stats/players",
+      },
+    ],
+  },
 ] as const;
