@@ -27,6 +27,7 @@ const COMPETITION_SHORT_LABELS: Record<Competition, string> = {
   "champions-league": "Champions",
   "taca-portugal": "Taça PT",
   "taca-liga": "Taça Liga",
+  supertaca: "Supertaça",
 };
 
 const COMPETITION_STYLES: Record<Competition, string> = {
@@ -37,6 +38,8 @@ const COMPETITION_STYLES: Record<Competition, string> = {
     "border-emerald-500 bg-emerald-50 text-emerald-700",
   "taca-liga":
     "border-amber-500 bg-amber-50 text-amber-700",
+  supertaca:
+    "border-rose-500 bg-rose-50 text-rose-700",
 };
 
 const COMPETITION_DOT_STYLES: Record<Competition, string> = {
@@ -44,6 +47,7 @@ const COMPETITION_DOT_STYLES: Record<Competition, string> = {
   "champions-league": "bg-violet-500",
   "taca-portugal": "bg-emerald-500",
   "taca-liga": "bg-amber-500",
+  supertaca: "bg-rose-500",
 };
 
 function getMatchDateParts(date: string) {

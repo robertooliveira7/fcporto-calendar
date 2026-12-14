@@ -2,6 +2,7 @@ export type Competition =
   | "liga"
   | "taca-portugal"
   | "taca-liga"
+  | "supertaca"
   | "champions-league";
 
 export type MatchStatus =

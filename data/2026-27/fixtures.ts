@@ -1,6 +1,49 @@
 import type { Match } from "@/types/match";
 
 export const FIXTURES: Match[] = [
+{
+    id: "supertaca-2026-final-fc-porto-torreense",
+    opponent: "Torreense",
+    competition: "supertaca",
+    round: "Final",
+    date: "2026-08-01T20:15:00+01:00",
+    stadium: "Estádio Cidade de Coimbra",
+    venue: "neutral",
+    status: "finished",
+    score: {
+      fcPorto: 1,
+      opponent: 0,
+    },
+    goals: [
+      {
+        team: "fc-porto",
+        scorer: "Victor Froholdt",
+        minute: "38",
+        penalty: false,
+        assist: "Pepê",
+      },
+    ],
+    played: [
+      "Diogo Costa",
+      "Alberto Costa",
+      "Jakub Kiwior",
+      "Jan Bednarek",
+      "Zaidu Sanusi",
+      "Pablo Rosario",
+      "Victor Froholdt",
+      "Gabri Veiga",
+      "William Gomes",
+      "André Silva",
+      "Pepê",
+      "Martim Fernandes",
+      "Alan Varela",
+      "Hwang Inbeom",
+      "Deniz Gül",
+      "Borja Sainz",
+    ],
+    fcPortoCrest: "https://crests.football-data.org/503.png",
+  },
+
   {
     id: "liga-2026-27-j1-fc-porto-fc-alverca",
     opponent: "FC Alverca",

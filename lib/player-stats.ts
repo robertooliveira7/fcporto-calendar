@@ -5,7 +5,7 @@ import type { Player, PlayerPosition } from "@/types/player";
 export type PlayerTotals = {
   id: string;
   name: string;
-  number: number;
+  number?: number;
   position: PlayerPosition;
   games: number;
   goals: number;

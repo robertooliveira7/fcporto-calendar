@@ -98,6 +98,11 @@ export async function getTacaLigaFixtures(): Promise<Match[]> {
   );
 }
 
+/** A Supertaça só tem dados manuais (fixtures.ts): não há API para ela. */
+export function getSupertacaFixtures(): Match[] {
+  return getManualMatches("supertaca");
+}
+
 export async function getAllFixtures(): Promise<Match[]> {
   // Cada fonte já trata os seus próprios erros, por isso uma falha
   // numa competição não afeta as restantes.
@@ -118,6 +123,7 @@ export async function getAllFixtures(): Promise<Match[]> {
     ...championsFixtures,
     ...tacaLigaFixtures,
     ...tacaPortugalFixtures,
+    ...getSupertacaFixtures(),
   ].sort((a, b) => {
     if (!a.date && !b.date) return 0;
     if (!a.date) return 1;

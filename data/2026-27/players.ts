@@ -53,4 +53,7 @@ export const PLAYERS: Player[] = [
   { id: "gabriel-mec", name: "Gabriel Mec", number: 37, position: "AVA", aliases: ["Mec"] },
   { id: "duarte-cunha", name: "Duarte Cunha", number: 57, position: "AVA" },
   { id: "pietuszewski", name: "Oskar Pietuszewski", number: 77, position: "AVA", aliases: ["Pietuszewski"] },
+
+  // Já saíram do clube (mantêm as estatísticas)
+  { id: "deniz-gul", name: "Deniz Gül", position: "AVA", aliases: ["Gül"], active: false },
 ];

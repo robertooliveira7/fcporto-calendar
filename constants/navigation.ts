@@ -27,6 +27,10 @@ export const NAVIGATION = [
         label: "Liga dos Campeões",
         href: "/competitions/champions-league",
       },
+      {
+        label: "Supertaça",
+        href: "/competitions/supertaca",
+      },
     ],
   },
   {

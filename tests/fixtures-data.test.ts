@@ -1,7 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { FIXTURES } from "@/data/2026-27/fixtures";
 
-const COMPETITIONS = ["liga", "taca-portugal", "taca-liga", "champions-league"];
+const COMPETITIONS = [
+  "liga",
+  "taca-portugal",
+  "taca-liga",
+  "champions-league",
+  "supertaca",
+];
 const VENUES = ["home", "away", "neutral"];
 const STATUSES = ["scheduled", "live", "finished", "postponed", "cancelled"];
 const ISO_WITH_OFFSET = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(Z|[+-]\d{2}:\d{2})$/;
@@ -38,6 +44,15 @@ describe("dados manuais (fixtures.ts)", () => {
   it("Taça de Portugal: jogos terminados têm resultado", () => {
     for (const match of FIXTURES) {
       if (match.competition === "taca-portugal" && match.status === "finished") {
+        expect(match.score, match.id).not.toBeNull();
+      }
+    }
+  });
+
+  // A Supertaça não tem API: o estado e o resultado são sempre manuais.
+  it("Supertaça: jogos terminados têm resultado", () => {
+    for (const match of FIXTURES) {
+      if (match.competition === "supertaca" && match.status === "finished") {
         expect(match.score, match.id).not.toBeNull();
       }
     }

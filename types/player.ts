@@ -4,7 +4,8 @@ export type Player = {
   id: string;
   /** Nome usado no site (e nos marcadores em fixtures.ts). */
   name: string;
-  number: number;
+  /** Número da camisola (opcional, ex.: jogadores que já saíram). */
+  number?: number;
   position: PlayerPosition;
   /** Outras formas de escrever o nome, aceites nos marcadores. */
   aliases?: string[];
