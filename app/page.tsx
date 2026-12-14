@@ -61,6 +61,10 @@ export default async function HomePage() {
     (match) => match.competition === "taca-portugal"
   );
 
+  const supertacaMatches = fixtures.filter(
+    (match) => match.competition === "supertaca"
+  );
+
   return (
     <main className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
       {/* Introdução */}
@@ -194,6 +198,17 @@ export default async function HomePage() {
         </div>
 
         <div className="space-y-6">
+          <ExpandableSection
+            title="Supertaça"
+            description="Percurso do FC Porto na competição."
+            link={{
+              label: "Ver competição",
+              href: "/competitions/supertaca",
+            }}
+          >
+            <CompetitionProgress matches={supertacaMatches} />
+          </ExpandableSection>
+
           <ExpandableSection
             title="Taça de Portugal"
             description="Percurso do FC Porto na competição."

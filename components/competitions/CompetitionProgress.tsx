@@ -28,14 +28,15 @@ export function CompetitionProgress({
             }).format(new Date(match.date))
           : "Data por definir";
 
-        const homeTeam =
-          match.venue === "home" ? "FC Porto" : match.opponent;
+        // Em campo neutro, o FC Porto aparece primeiro (como no MatchCard).
+        const fcPortoIsHome = match.venue !== "away";
 
-        const awayTeam =
-          match.venue === "home" ? match.opponent : "FC Porto";
+        const homeTeam = fcPortoIsHome ? "FC Porto" : match.opponent;
+
+        const awayTeam = fcPortoIsHome ? match.opponent : "FC Porto";
 
         const formattedScore = match.score
-          ? match.venue === "home"
+          ? fcPortoIsHome
             ? `${match.score.fcPorto}-${match.score.opponent}`
             : `${match.score.opponent}-${match.score.fcPorto}`
           : null;
