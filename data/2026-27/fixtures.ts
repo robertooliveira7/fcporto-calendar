@@ -42,6 +42,7 @@ export const FIXTURES: Match[] = [
       "Borja Sainz",
     ],
     fcPortoCrest: "https://crests.football-data.org/503.png",
+    opponentCrest: "/logos/torreense.png",
   },
 
   {
