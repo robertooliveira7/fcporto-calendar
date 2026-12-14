@@ -11,12 +11,15 @@ export type MatchStatus =
   | "postponed"
   | "cancelled";
 
-  export type Goal = {
+export type Goal = {
   team: "fc-porto" | "opponent";
   scorer: string;
   minute: string;
   penalty: boolean;
+  /** Jogador do FC Porto que fez a assistência (opcional). */
+  assist?: string;
 };
+
 export type Match = {
   id: string;
   opponent: string;
@@ -27,14 +30,16 @@ export type Match = {
   venue: "home" | "away" | "neutral";
   status: MatchStatus;
   score: {
-  fcPorto: number;
-  opponent: number;
-} | null;
-penaltyShootout?: {
-  fcPorto: number;
-  opponent: number;
-} | null;
-goals: Goal[];
-fcPortoCrest?: string;
-opponentCrest?: string;
+    fcPorto: number;
+    opponent: number;
+  } | null;
+  penaltyShootout?: {
+    fcPorto: number;
+    opponent: number;
+  } | null;
+  goals: Goal[];
+  /** Jogadores do FC Porto que jogaram (opcional). Nomes do plantel. */
+  played?: string[];
+  fcPortoCrest?: string;
+  opponentCrest?: string;
 };
