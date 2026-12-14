@@ -445,7 +445,43 @@ export const FIXTURES: Match[] = [
     venue: "home",
     status: "scheduled",
     score: null,
-    goals: [],
+    goals: [
+
+      {
+      team: "opponent",
+      scorer: "Kevin Jansson",
+      minute: "30",
+      penalty: false,
+     },
+
+     {
+      team: "fc-porto",
+      scorer: "Victor Froholdt",
+      minute: "39",
+      penalty: false,
+     },
+
+     {
+      team: "fc-porto",
+      scorer: "Victor Froholdt",
+      minute: "48",
+      penalty: false,
+     },
+
+     {
+      team: "opponent",
+      scorer: "Ianis Stoica",
+      minute: "67",
+      penalty: false,
+     },
+
+     {
+      team: "fc-porto",
+      scorer: "Samu",
+      minute: "85",
+      penalty: false,
+     },
+    ],
   },
   {
     id: "liga-2026-27-j15-famalicao-fc-porto",
