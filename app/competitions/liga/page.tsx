@@ -1,3 +1,4 @@
+import { CompetitionHeader } from "@/components/competitions/CompetitionHeader";
 import { FixturesList } from "@/components/match/FixturesList";
 import { LeagueStandingsPreview } from "@/components/standings/LeagueStandingsPreview";
 import { getLigaStandings } from "@/services/football-data";
@@ -11,13 +12,11 @@ export default async function LigaPage() {
 
   return (
     <main className="mx-auto w-full max-w-7xl px-6 py-12">
-      <h1 className="text-3xl font-bold tracking-tight text-slate-900">
-        Liga
-      </h1>
-
-      <p className="mt-2 text-slate-600">
-        Jogos e classificação do FC Porto na Liga 2026/27.
-      </p>
+      <CompetitionHeader
+        competition="liga"
+        title="Liga"
+        description="Jogos e classificação do FC Porto na Liga 2026/27."
+      />
 
       <div className="mt-10">
         <LeagueStandingsPreview

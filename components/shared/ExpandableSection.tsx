@@ -3,6 +3,8 @@ import type { ReactNode } from "react";
 type ExpandableSectionProps = {
   title: string;
   description: string;
+  /** Logo opcional, mostrado à esquerda do título. */
+  logo?: ReactNode;
   children: ReactNode;
   link?: {
     label: string;
@@ -13,6 +15,7 @@ type ExpandableSectionProps = {
 export function ExpandableSection({
   title,
   description,
+  logo,
   children,
   link,
 }: ExpandableSectionProps) {
@@ -20,14 +23,18 @@ export function ExpandableSection({
     <section>
       <details className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
         <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-4 py-4 sm:px-5">
-          <div className="min-w-0">
-            <h2 className="text-base font-bold tracking-tight text-slate-900 sm:text-lg">
-              {title}
-            </h2>
+          <div className="flex min-w-0 items-center gap-3 sm:gap-4">
+            {logo}
 
-            <p className="mt-0.5 text-xs leading-5 text-slate-500 sm:text-sm">
-              {description}
-            </p>
+            <div className="min-w-0">
+              <h2 className="text-base font-bold tracking-tight text-slate-900 sm:text-lg">
+                {title}
+              </h2>
+
+              <p className="mt-0.5 text-xs leading-5 text-slate-500 sm:text-sm">
+                {description}
+              </p>
+            </div>
           </div>
 
           <div className="flex shrink-0 items-center gap-3">

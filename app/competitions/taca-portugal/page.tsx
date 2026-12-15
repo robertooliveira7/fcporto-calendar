@@ -1,3 +1,4 @@
+import { CompetitionHeader } from "@/components/competitions/CompetitionHeader";
 import { MatchCard } from "@/components/match/MatchCard";
 import { getTacaPortugalFixtures } from "@/services/fpf";
 
@@ -6,13 +7,11 @@ export default async function TacaPortugalPage() {
 
   return (
     <main className="mx-auto w-full max-w-7xl px-6 py-12">
-      <h1 className="text-3xl font-bold tracking-tight text-slate-900">
-        Taça de Portugal
-      </h1>
-
-      <p className="mt-2 text-slate-600">
-        Percurso do FC Porto na Taça de Portugal 2026/27.
-      </p>
+      <CompetitionHeader
+        competition="taca-portugal"
+        title="Taça de Portugal"
+        description="Percurso do FC Porto na Taça de Portugal 2026/27."
+      />
 
       <div className="mt-8 grid gap-4">
         {fixtures.length > 0 ? (

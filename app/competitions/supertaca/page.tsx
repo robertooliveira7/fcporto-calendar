@@ -1,3 +1,4 @@
+import { CompetitionHeader } from "@/components/competitions/CompetitionHeader";
 import { MatchCard } from "@/components/match/MatchCard";
 import { getSupertacaFixtures } from "@/services/matches";
 
@@ -6,13 +7,11 @@ export default function SupertacaPage() {
 
   return (
     <main className="mx-auto w-full max-w-7xl px-6 py-12">
-      <h1 className="text-3xl font-bold tracking-tight text-slate-900">
-        Supertaça
-      </h1>
-
-      <p className="mt-2 text-slate-600">
-        Supertaça Cândido de Oliveira 2026.
-      </p>
+      <CompetitionHeader
+        competition="supertaca"
+        title="Supertaça"
+        description="Supertaça Cândido de Oliveira 2026."
+      />
 
       {matches.length === 0 ? (
         <p className="mt-8 rounded-xl border border-dashed border-slate-300 bg-white px-6 py-8 text-sm text-slate-500">

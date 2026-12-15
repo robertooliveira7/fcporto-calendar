@@ -1,3 +1,4 @@
+import { CompetitionLogo } from "@/components/competitions/CompetitionLogo";
 import { CompetitionProgress } from "@/components/competitions/CompetitionProgress";
 import { SubscribeCalendarButton } from "@/components/calendar/SubscribeCalendarButton";
 import { MatchCard } from "@/components/match/MatchCard";
@@ -161,6 +162,7 @@ export default async function HomePage() {
         <div className="space-y-6">
           <ExpandableSection
             title="Liga"
+            logo={<CompetitionLogo competition="liga" />}
             description="Classificação atual da Liga Portugal."
             link={{
               label: "Ver classificação",
@@ -172,6 +174,7 @@ export default async function HomePage() {
 
           <ExpandableSection
             title="Liga dos Campeões"
+            logo={<CompetitionLogo competition="champions-league" />}
             description="Classificação atual da fase de liga."
             link={{
               label: "Ver classificação",
@@ -200,6 +203,7 @@ export default async function HomePage() {
         <div className="space-y-6">
           <ExpandableSection
             title="Supertaça"
+            logo={<CompetitionLogo competition="supertaca" />}
             description="Percurso do FC Porto na competição."
             link={{
               label: "Ver competição",
@@ -211,6 +215,7 @@ export default async function HomePage() {
 
           <ExpandableSection
             title="Taça de Portugal"
+            logo={<CompetitionLogo competition="taca-portugal" />}
             description="Percurso do FC Porto na competição."
             link={{
               label: "Ver competição",
@@ -222,6 +227,7 @@ export default async function HomePage() {
 
           <ExpandableSection
             title="Taça da Liga"
+            logo={<CompetitionLogo competition="taca-liga" />}
             description="Percurso do FC Porto na competição."
             link={{
               label: "Ver competição",

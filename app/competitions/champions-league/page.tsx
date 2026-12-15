@@ -1,3 +1,4 @@
+import { CompetitionHeader } from "@/components/competitions/CompetitionHeader";
 import { FixturesList } from "@/components/match/FixturesList";
 import { ChampionsStandingsPreview } from "@/components/standings/ChampionsStandingsPreview";
 import { getChampionsStandings } from "@/services/football-data";
@@ -11,13 +12,11 @@ export default async function ChampionsLeaguePage() {
 
   return (
     <main className="mx-auto w-full max-w-7xl px-6 py-12">
-      <h1 className="text-3xl font-bold tracking-tight text-slate-900">
-        Liga dos Campeões
-      </h1>
-
-      <p className="mt-2 text-slate-600">
-        Jogos e classificação do FC Porto na Liga dos Campeões 2026/27.
-      </p>
+      <CompetitionHeader
+        competition="champions-league"
+        title="Liga dos Campeões"
+        description="Jogos e classificação do FC Porto na Liga dos Campeões 2026/27."
+      />
 
       <div className="mt-10">
         <ChampionsStandingsPreview standings={standings} showAll />
