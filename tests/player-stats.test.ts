@@ -9,6 +9,7 @@ const ROSTER: Player[] = [
   { id: "samu", name: "Samu", number: 9, position: "AVA" },
   { id: "pepe", name: "Pepê", number: 11, position: "AVA" },
   { id: "costa", name: "Diogo Costa", number: 99, position: "GR" },
+  { id: "mora", name: "Rodrigo Mora", number: 86, position: "MED", active: false },
 ];
 
 function goal(scorer: string, assist?: string, team: Goal["team"] = "fc-porto"): Goal {
@@ -117,6 +118,10 @@ describe("computePlayerStats", () => {
   });
 });
 
+function find2(list: ReturnType<typeof computePlayerStats>["players"], id: string) {
+  return list.find((player) => player.id === id)!;
+}
+
 describe("sortPlayers", () => {
   const players = computePlayerStats(
     [
@@ -140,6 +145,35 @@ describe("sortPlayers", () => {
   it("ordena por jogos e desempata por golos", () => {
     // Costa e Veiga têm 2 jogos; Veiga tem 1 golo.
     expect(sortPlayers(players, "games").map((p) => p.id).slice(0, 2)).toEqual(["veiga", "costa"]);
+  });
+
+  it("ordena por participações em golos (golos + assistências)", () => {
+    // Samu: 2 golos; Pepê: 2 assistências; Veiga: 1 golo + 0 assistências.
+    const ordered = sortPlayers(players, "contributions");
+
+    expect(find2(players, "samu").contributions).toBe(2);
+    expect(find2(players, "pepe").contributions).toBe(2);
+    // Empate entre Samu e Pepê: desempata por golos.
+    expect(ordered.map((p) => p.id).slice(0, 3)).toEqual(["samu", "pepe", "veiga"]);
+  });
+
+  it("quem já saiu do clube fica sempre no fim, seja qual for a ordenação", () => {
+    const withMora = computePlayerStats(
+      [
+        makeMatch({
+          played: ["Samu", "Rodrigo Mora"],
+          goals: [goal("Rodrigo Mora"), goal("Rodrigo Mora"), goal("Rodrigo Mora")],
+        }),
+      ],
+      ROSTER
+    ).players;
+
+    for (const sort of ["contributions", "goals", "assists", "games"] as const) {
+      expect(sortPlayers(withMora, sort).at(-1)?.id).toBe("mora");
+    }
+
+    expect(find2(withMora, "mora").active).toBe(false);
+    expect(find2(withMora, "samu").active).toBe(true);
   });
 
   it("não altera a lista original", () => {

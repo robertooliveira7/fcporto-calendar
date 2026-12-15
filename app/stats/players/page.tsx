@@ -17,10 +17,11 @@ type PlayersStatsPageProps = {
   searchParams: Promise<{ competition?: string; sort?: string }>;
 };
 
-const COLUMNS: { sort: PlayerSort; label: string }[] = [
+const COLUMNS: { sort: PlayerSort; label: string; title?: string }[] = [
   { sort: "games", label: "Jogos" },
   { sort: "goals", label: "Golos" },
   { sort: "assists", label: "Assistências" },
+  { sort: "contributions", label: "G+A", title: "Golos + assistências" },
 ];
 
 const POSITION_LABELS: Record<PlayerPosition, string> = {
@@ -37,7 +38,7 @@ function parseCompetition(value?: string): Competition | undefined {
 }
 
 function parseSort(value?: string): PlayerSort {
-  return PLAYER_SORTS.find((sort) => sort === value) ?? "goals";
+  return PLAYER_SORTS.find((sort) => sort === value) ?? "contributions";
 }
 
 function buildSortHref(sort: PlayerSort, competition?: Competition) {
@@ -107,6 +108,7 @@ export default async function PlayersStatsPage({
                   >
                     <Link
                       href={buildSortHref(column.sort, competition)}
+                      title={column.title}
                       className={
                         sort === column.sort
                           ? "text-blue-600"
@@ -123,7 +125,12 @@ export default async function PlayersStatsPage({
 
             <tbody>
               {players.map((player, index) => (
-                <tr key={player.id} className="border-t border-slate-100">
+                <tr
+                  key={player.id}
+                  className={`border-t border-slate-100 ${
+                    player.active ? "" : "opacity-50"
+                  }`}
+                >
                   <td className="px-4 py-3 text-slate-400">{index + 1}</td>
 
                   <th
@@ -159,7 +166,8 @@ export default async function PlayersStatsPage({
         Golos e assistências vêm dos marcadores registados em cada jogo. Os
         jogos só contam nos jogos com a lista de jogadores preenchida (
         {result.matchesWithLineup} {result.matchesWithLineup === 1 ? "jogo" : "jogos"}
-        ). Autogolos não contam para o marcador.
+        ). Autogolos não contam para o marcador. G+A = golos + assistências.
+        Os jogadores esbatidos já não estão no clube.
       </p>
     </main>
   );

@@ -10,11 +10,20 @@ export type PlayerTotals = {
   games: number;
   goals: number;
   assists: number;
+  /** Participações em golos: golos + assistências. */
+  contributions: number;
+  /** false = já não está no clube. */
+  active: boolean;
 };
 
-export type PlayerSort = "goals" | "assists" | "games";
+export type PlayerSort = "contributions" | "goals" | "assists" | "games";
 
-export const PLAYER_SORTS: PlayerSort[] = ["goals", "assists", "games"];
+export const PLAYER_SORTS: PlayerSort[] = [
+  "contributions",
+  "goals",
+  "assists",
+  "games",
+];
 
 export type PlayerStatsResult = {
   players: PlayerTotals[];
@@ -26,6 +35,7 @@ export type PlayerStatsResult = {
 
 // Critério principal primeiro; os seguintes servem para desempatar.
 const SORT_ORDER: Record<PlayerSort, PlayerSort[]> = {
+  contributions: ["contributions", "goals", "games"],
   goals: ["goals", "assists", "games"],
   assists: ["assists", "goals", "games"],
   games: ["games", "goals", "assists"],
@@ -61,6 +71,8 @@ export function computePlayerStats(
       games: 0,
       goals: 0,
       assists: 0,
+      contributions: 0,
+      active: player.active !== false,
     });
   }
 
@@ -117,6 +129,10 @@ export function computePlayerStats(
     }
   }
 
+  for (const player of totals.values()) {
+    player.contributions = player.goals + player.assists;
+  }
+
   const players = [...totals.values()].filter(
     (player) => player.games + player.goals + player.assists > 0
   );
@@ -135,6 +151,9 @@ export function sortPlayers(
   const order = SORT_ORDER[sort];
 
   return [...players].sort((a, b) => {
+    // Quem já saiu do clube fica sempre no fim, seja qual for a ordenação.
+    if (a.active !== b.active) return a.active ? -1 : 1;
+
     for (const key of order) {
       if (b[key] !== a[key]) return b[key] - a[key];
     }
