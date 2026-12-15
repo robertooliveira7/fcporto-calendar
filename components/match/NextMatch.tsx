@@ -1,5 +1,6 @@
 import Image from "next/image";
 
+import { CompetitionLogo } from "@/components/competitions/CompetitionLogo";
 import { MatchCountdown } from "@/components/match/MatchCountdown";
 import { COMPETITION_LABELS } from "@/constants/competitions";
 import type { Match } from "@/types/match";
@@ -74,16 +75,22 @@ export function NextMatch({ match }: NextMatchProps) {
             Próximo jogo
           </p>
 
-          <div className="flex flex-wrap items-center justify-end gap-1.5 text-right text-[10px] uppercase tracking-[0.08em] sm:gap-2 sm:text-xs sm:tracking-[0.1em]">
-            <span className="font-semibold text-slate-500">
-              {COMPETITION_LABELS[match.competition]}
-            </span>
+          {/* Logo + competição: no telemóvel o logo fica à direita e o texto
+              em duas linhas; no computador o logo fica antes do texto. */}
+          <div className="flex flex-row-reverse items-center justify-start gap-2 sm:flex-row sm:justify-end sm:gap-2.5">
+            <CompetitionLogo competition={match.competition} size={26} />
 
-            <span className="text-slate-300">·</span>
+            <div className="flex flex-col items-end text-right text-[10px] uppercase tracking-[0.08em] sm:flex-row sm:flex-wrap sm:items-center sm:gap-2 sm:text-xs sm:tracking-[0.1em]">
+              <span className="font-semibold text-slate-500">
+                {COMPETITION_LABELS[match.competition]}
+              </span>
 
-            <span className="font-medium text-slate-400">
-              {match.round}
-            </span>
+              <span className="hidden text-slate-300 sm:inline">·</span>
+
+              <span className="font-medium text-slate-400">
+                {match.round}
+              </span>
+            </div>
           </div>
         </div>
 
