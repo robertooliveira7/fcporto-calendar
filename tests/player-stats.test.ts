@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { computePlayerStats, sortPlayers } from "@/lib/player-stats";
+import {
+  computeGoalkeeperStats,
+  computePlayerStats,
+  outfieldPlayers,
+  sortGoalkeepers,
+  sortPlayers,
+} from "@/lib/player-stats";
 import type { Goal } from "@/types/match";
 import type { Player } from "@/types/player";
 import { makeMatch } from "./helpers";
@@ -10,6 +16,7 @@ const ROSTER: Player[] = [
   { id: "pepe", name: "Pepê", number: 11, position: "AVA" },
   { id: "costa", name: "Diogo Costa", number: 99, position: "GR" },
   { id: "mora", name: "Rodrigo Mora", number: 86, position: "MED", active: false },
+  { id: "ramos", name: "Cláudio Ramos", number: 14, position: "GR" },
 ];
 
 function goal(scorer: string, assist?: string, team: Goal["team"] = "fc-porto"): Goal {
@@ -182,5 +189,112 @@ describe("sortPlayers", () => {
     sortPlayers(players, "games");
 
     expect(players.map((p) => p.id)).toEqual(ids);
+  });
+});
+
+describe("outfieldPlayers", () => {
+  it("tira os guarda-redes, a não ser que tenham golos ou assistências", () => {
+    const { players } = computePlayerStats(
+      [
+        makeMatch({
+          played: ["Diogo Costa", "Cláudio Ramos", "Samu"],
+          goals: [goal("Cláudio Ramos"), goal("Samu")],
+        }),
+      ],
+      ROSTER
+    );
+
+    expect(outfieldPlayers(players).map((p) => p.id).sort()).toEqual(["ramos", "samu"]);
+  });
+});
+
+describe("computeGoalkeeperStats", () => {
+  const opponentGoal = (scorer = "Fulano"): Goal => goal(scorer, undefined, "opponent");
+
+  function stats(matches: ReturnType<typeof makeMatch>[], competition?: "liga") {
+    return computeGoalkeeperStats(matches, ROSTER, competition);
+  }
+
+  function gk(result: ReturnType<typeof stats>, id: string) {
+    return result.goalkeepers.find((goalkeeper) => goalkeeper.id === id)!;
+  }
+
+  it("conta jogos, golos sofridos e clean sheets com um só guarda-redes", () => {
+    const result = stats([
+      makeMatch({ id: "a", played: ["Diogo Costa", "Samu"] }),
+      makeMatch({ id: "b", played: ["Diogo Costa"], goals: [opponentGoal(), opponentGoal()] }),
+      makeMatch({ id: "c", played: ["Diogo Costa"], goals: [goal("Samu")] }),
+    ]);
+
+    expect(gk(result, "costa")).toMatchObject({
+      games: 3,
+      conceded: 2,
+      cleanSheets: 2,
+      concededPerGame: 2 / 3,
+    });
+    expect(result.sharedMatches).toBe(0);
+  });
+
+  it("usa o resultado quando existe, em vez dos golos registados", () => {
+    const result = stats([
+      makeMatch({ played: ["Diogo Costa"], score: { fcPorto: 1, opponent: 3 }, goals: [] }),
+    ]);
+
+    expect(gk(result, "costa")).toMatchObject({ conceded: 3, cleanSheets: 0 });
+  });
+
+  it("autogolos dos nossos jogadores contam como golos sofridos", () => {
+    const result = stats([
+      makeMatch({ played: ["Diogo Costa"], goals: [opponentGoal("Moura (ag)")] }),
+    ]);
+
+    expect(gk(result, "costa")).toMatchObject({ conceded: 1, cleanSheets: 0 });
+  });
+
+  it("ignora jogos sem lista de jogadores ou sem guarda-redes", () => {
+    const result = stats([
+      makeMatch({ id: "a", goals: [opponentGoal()] }),
+      makeMatch({ id: "b", played: ["Samu"] }),
+    ]);
+
+    expect(result.goalkeepers).toEqual([]);
+  });
+
+  it("com dois guarda-redes no mesmo jogo, conta o jogo mas não os golos sofridos", () => {
+    const result = stats([
+      makeMatch({ id: "a", played: ["Diogo Costa", "Cláudio Ramos"], goals: [opponentGoal()] }),
+      makeMatch({ id: "b", played: ["Diogo Costa"] }),
+    ]);
+
+    expect(result.sharedMatches).toBe(1);
+    expect(gk(result, "costa")).toMatchObject({ games: 2, conceded: 0, cleanSheets: 1, concededPerGame: 0 });
+    expect(gk(result, "ramos")).toMatchObject({ games: 1, conceded: 0, cleanSheets: 0, concededPerGame: null });
+  });
+
+  it("filtra por competição", () => {
+    const result = stats(
+      [
+        makeMatch({ id: "a", competition: "liga", played: ["Diogo Costa"] }),
+        makeMatch({ id: "b", competition: "champions-league", played: ["Cláudio Ramos"] }),
+      ],
+      "liga"
+    );
+
+    expect(result.goalkeepers.map((g) => g.id)).toEqual(["costa"]);
+  });
+});
+
+describe("sortGoalkeepers", () => {
+  it("ordena por jogos, clean sheets e menos golos sofridos, e deixa quem saiu no fim", () => {
+    const base = { number: undefined, concededPerGame: null };
+    const list = [
+      { ...base, id: "a", name: "A", active: false, games: 20, conceded: 0, cleanSheets: 20 },
+      { ...base, id: "b", name: "B", active: true, games: 5, conceded: 4, cleanSheets: 2 },
+      { ...base, id: "c", name: "C", active: true, games: 10, conceded: 8, cleanSheets: 3 },
+      { ...base, id: "d", name: "D", active: true, games: 10, conceded: 6, cleanSheets: 3 },
+      { ...base, id: "e", name: "E", active: true, games: 10, conceded: 9, cleanSheets: 4 },
+    ];
+
+    expect(sortGoalkeepers(list).map((g) => g.id)).toEqual(["e", "d", "c", "b", "a"]);
   });
 });

@@ -6,7 +6,10 @@ import { FIXTURES } from "@/data/2026-27/fixtures";
 import { PLAYERS } from "@/data/2026-27/players";
 import {
   PLAYER_SORTS,
+  computeGoalkeeperStats,
   computePlayerStats,
+  outfieldPlayers,
+  sortGoalkeepers,
   sortPlayers,
 } from "@/lib/player-stats";
 import type { PlayerSort } from "@/lib/player-stats";
@@ -57,7 +60,14 @@ export default async function PlayersStatsPage({
   const sort = parseSort(params.sort);
 
   const result = computePlayerStats(FIXTURES, PLAYERS, competition);
-  const players = sortPlayers(result.players, sort);
+  const players = sortPlayers(outfieldPlayers(result.players), sort);
+
+  const goalkeeperResult = computeGoalkeeperStats(
+    FIXTURES,
+    PLAYERS,
+    competition
+  );
+  const goalkeepers = sortGoalkeepers(goalkeeperResult.goalkeepers);
 
   const scope = competition
     ? COMPETITION_LABELS[competition]
@@ -160,6 +170,80 @@ export default async function PlayersStatsPage({
             </tbody>
           </table>
         </div>
+      )}
+
+      {goalkeepers.length > 0 && (
+        <section className="mt-12">
+          <h2 className="text-xl font-bold tracking-tight text-slate-900">
+            Guarda-redes
+          </h2>
+
+          <div className="mt-4 overflow-x-auto rounded-xl border border-slate-200 bg-white">
+            <table className="w-full min-w-[520px] text-sm text-slate-600">
+              <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
+                <tr>
+                  <th className="w-12 px-4 py-3 text-left font-medium">#</th>
+                  <th className="px-4 py-3 text-left font-medium">Jogador</th>
+                  <th className="px-4 py-3 text-right font-medium">Jogos</th>
+                  <th className="px-4 py-3 text-right font-medium">
+                    Golos sofridos
+                  </th>
+                  <th className="px-4 py-3 text-right font-medium">
+                    Sofridos/jogo
+                  </th>
+                  <th className="px-4 py-3 text-right font-medium">
+                    Clean sheets
+                  </th>
+                </tr>
+              </thead>
+
+              <tbody>
+                {goalkeepers.map((goalkeeper, index) => (
+                  <tr
+                    key={goalkeeper.id}
+                    className={`border-t border-slate-100 ${
+                      goalkeeper.active ? "" : "opacity-50"
+                    }`}
+                  >
+                    <td className="px-4 py-3 text-slate-400">{index + 1}</td>
+
+                    <th
+                      scope="row"
+                      className="px-4 py-3 text-left font-medium text-slate-900"
+                    >
+                      {goalkeeper.name}
+                    </th>
+
+                    <td className="px-4 py-3 text-right">{goalkeeper.games}</td>
+                    <td className="px-4 py-3 text-right">
+                      {goalkeeper.conceded}
+                    </td>
+                    <td className="px-4 py-3 text-right">
+                      {goalkeeper.concededPerGame === null
+                        ? "–"
+                        : goalkeeper.concededPerGame.toLocaleString("pt-PT", {
+                            minimumFractionDigits: 2,
+                            maximumFractionDigits: 2,
+                          })}
+                    </td>
+                    <td className="px-4 py-3 text-right font-semibold text-slate-900">
+                      {goalkeeper.cleanSheets}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <p className="mt-3 text-xs text-slate-400">
+            Golos sofridos e clean sheets contam nos jogos em que jogou um só
+            guarda-redes (incluem autogolos dos nossos jogadores).
+            {goalkeeperResult.sharedMatches > 0 &&
+              ` Em ${goalkeeperResult.sharedMatches} ${
+                goalkeeperResult.sharedMatches === 1 ? "jogo" : "jogos"
+              } jogou mais do que um guarda-redes: conta como jogo para todos, mas sem golos sofridos nem clean sheet.`}
+          </p>
+        </section>
       )}
 
       <p className="mt-8 text-xs text-slate-400">

@@ -16,6 +16,26 @@ export type PlayerTotals = {
   active: boolean;
 };
 
+export type GoalkeeperTotals = {
+  id: string;
+  name: string;
+  number?: number;
+  active: boolean;
+  games: number;
+  /** Golos sofridos nos jogos em que foi o único guarda-redes a jogar. */
+  conceded: number;
+  /** Jogos sem sofrer golos em que foi o único guarda-redes a jogar. */
+  cleanSheets: number;
+  /** Golos sofridos por jogo; null se ainda não há jogos com dados. */
+  concededPerGame: number | null;
+};
+
+export type GoalkeeperStatsResult = {
+  goalkeepers: GoalkeeperTotals[];
+  /** Jogos em que jogou mais do que um guarda-redes (sem golos sofridos atribuídos). */
+  sharedMatches: number;
+};
+
 export type PlayerSort = "contributions" | "goals" | "assists" | "games";
 
 export const PLAYER_SORTS: PlayerSort[] = [
@@ -157,6 +177,112 @@ export function sortPlayers(
     for (const key of order) {
       if (b[key] !== a[key]) return b[key] - a[key];
     }
+
+    return a.name.localeCompare(b.name, "pt");
+  });
+}
+
+/** Jogadores de campo: tira os guarda-redes, a não ser que tenham marcado ou assistido. */
+export function outfieldPlayers(players: PlayerTotals[]): PlayerTotals[] {
+  return players.filter(
+    (player) => player.position !== "GR" || player.contributions > 0
+  );
+}
+
+// Golos sofridos pela equipa: o resultado, quando existe; senão, os golos do
+// adversário registados no jogo (incluindo autogolos dos nossos jogadores).
+function concededGoals(match: Match): number {
+  if (match.score) return match.score.opponent;
+
+  return match.goals.filter((goal) => goal.team === "opponent").length;
+}
+
+/**
+ * Estatísticas dos guarda-redes do plantel.
+ *
+ * - Só conta jogos com a lista `played` preenchida.
+ * - Se jogou um só guarda-redes, ele fica com os golos sofridos e o clean sheet.
+ * - Se jogaram dois ou mais, o jogo conta para todos, mas sem golos sofridos
+ *   nem clean sheet (não dá para saber quem sofreu cada golo).
+ */
+export function computeGoalkeeperStats(
+  matches: Match[],
+  roster: Player[],
+  competition?: Competition
+): GoalkeeperStatsResult {
+  const goalkeepers = roster.filter((player) => player.position === "GR");
+  const ids = new Set(goalkeepers.map((player) => player.id));
+
+  const totals = new Map<string, GoalkeeperTotals & { soloGames: number }>();
+
+  for (const player of goalkeepers) {
+    totals.set(player.id, {
+      id: player.id,
+      name: player.name,
+      number: player.number,
+      active: player.active !== false,
+      games: 0,
+      conceded: 0,
+      cleanSheets: 0,
+      concededPerGame: null,
+      soloGames: 0,
+    });
+  }
+
+  let sharedMatches = 0;
+
+  for (const match of matches) {
+    if (competition && match.competition !== competition) continue;
+    if (!match.played || match.played.length === 0) continue;
+
+    const playing = new Set<string>();
+
+    for (const name of match.played) {
+      const player = findPlayer(roster, name);
+
+      if (player && ids.has(player.id)) playing.add(player.id);
+    }
+
+    if (playing.size === 0) continue;
+
+    for (const id of playing) totals.get(id)!.games += 1;
+
+    if (playing.size > 1) {
+      sharedMatches += 1;
+      continue;
+    }
+
+    const goalkeeper = totals.get([...playing][0])!;
+    const conceded = concededGoals(match);
+
+    goalkeeper.soloGames += 1;
+    goalkeeper.conceded += conceded;
+
+    if (conceded === 0) goalkeeper.cleanSheets += 1;
+  }
+
+  const result: GoalkeeperTotals[] = [];
+
+  for (const { soloGames, ...goalkeeper } of totals.values()) {
+    if (goalkeeper.games === 0) continue;
+
+    result.push({
+      ...goalkeeper,
+      concededPerGame: soloGames > 0 ? goalkeeper.conceded / soloGames : null,
+    });
+  }
+
+  return { goalkeepers: result, sharedMatches };
+}
+
+export function sortGoalkeepers(
+  goalkeepers: GoalkeeperTotals[]
+): GoalkeeperTotals[] {
+  return [...goalkeepers].sort((a, b) => {
+    if (a.active !== b.active) return a.active ? -1 : 1;
+    if (b.games !== a.games) return b.games - a.games;
+    if (b.cleanSheets !== a.cleanSheets) return b.cleanSheets - a.cleanSheets;
+    if (a.conceded !== b.conceded) return a.conceded - b.conceded;
 
     return a.name.localeCompare(b.name, "pt");
   });
