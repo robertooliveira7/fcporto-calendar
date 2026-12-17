@@ -1468,7 +1468,8 @@ penaltyShootout: {
       "/logos/usc-paredes.png",
   },
 
-    {
+
+  {
     id: "taca-portugal-2026-27-r5-fc-porto-ud-leiria",
     opponent: "UD Leiria",
     competition: "taca-portugal",
@@ -1476,11 +1477,47 @@ penaltyShootout: {
     date: "2026-12-17T19:00:00+00:00",
     stadium: "Estádio Dr. Magalhães Pessoa",
     venue: "away",
-    status: "scheduled",
-    score: null,
-    goals: [],
+    status: "finished",
+    score: {
+      fcPorto: 2,
+      opponent: 0,
+    },
+    goals: [
+      {
+        team: "fc-porto",
+        scorer: "Samu",
+        minute: "69",
+        penalty: false,
+        assist: "Hwang Inbeom",
+      },
+      {
+        team: "fc-porto",
+        scorer: "Samu",
+        minute: "79",
+        penalty: false,
+        assist: "Hwang Inbeom",
+      },
+    ],
+    played: [
+      "Cláudio Ramos",
+      "Martim Fernandes",
+      "Nehuén Pérez",
+      "Jan Bednarek",
+      "João Souza",
+      "Alan Varela",
+      "Hwang Inbeom",
+      "Seko Fofana",
+      "Borja Sainz",
+      "André Silva",
+      "Oskar Pietuszewski",
+      "Samu",
+      "Pepê",
+      "Victor Froholdt",
+      "Chris Smalling",
+      "Francisco Moura",
+    ],
     fcPortoCrest: "https://crests.football-data.org/503.png",
     opponentCrest: "/logos/ud-leiria.png",
-  },
+    },
 
 ];
