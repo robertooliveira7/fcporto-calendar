@@ -6,6 +6,7 @@ import Link from "next/link";
 
 import { NAVIGATION } from "@/constants/navigation";
 import { SITE } from "@/constants/site";
+import { ThemeToggle } from "@/components/layout/ThemeToggle";
 
 export function Header() {
   const mobileMenuRef = useRef<HTMLDetailsElement>(null);
@@ -34,10 +35,10 @@ export function Header() {
 
   return (
     <header className="relative z-50 border-b border-slate-200 bg-white">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
+      <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 sm:gap-6 sm:px-6">
         <Link
           href="/"
-          className="truncate font-semibold tracking-tight text-slate-900"
+          className="mr-auto truncate font-semibold tracking-tight text-slate-900"
         >
           {SITE.name}
         </Link>
@@ -94,6 +95,8 @@ export function Header() {
             })}
           </ul>
         </nav>
+
+        <ThemeToggle />
 
         {/* Navegação mobile */}
         <details

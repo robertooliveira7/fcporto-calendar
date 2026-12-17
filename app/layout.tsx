@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { SITE } from "@/constants/site";
 import { Header } from "@/components/layout/Header";
 import { BackToTop } from "@/components/shared/BackToTop";
+import { THEME_INIT_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
 const SITE_URL = "https://fcporto-calendar.vercel.app";
@@ -39,7 +40,11 @@ export default function RootLayout({
     <html
       lang={SITE.locale}
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
       <body className="antialiased">
         <Header />
         {children}

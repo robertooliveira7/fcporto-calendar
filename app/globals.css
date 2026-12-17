@@ -1,8 +1,13 @@
 @import "tailwindcss";
 
+/* Modo escuro: a classe "dark" é posta no <html> pelo script do layout e pelo
+   botão do cabeçalho (ThemeToggle). Permite usar também classes dark:... */
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --card: #ffffff;
 }
 
 @theme inline {
@@ -16,4 +21,120 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ---------------------------------------------------------------------------
+   Modo escuro
+
+   O site usa sobretudo a paleta cinzenta (slate/gray) do Tailwind. Em vez de
+   pôr "dark:" em cada classe, invertemos aqui essa paleta: as classes antigas
+   (text-slate-900, border-slate-200, ...) passam a dar a cor certa no escuro.
+   --------------------------------------------------------------------------- */
+.dark {
+  color-scheme: dark;
+
+  --background: #0a0f1d;
+  --foreground: #e2e8f0;
+  --card: #111a2e;
+
+  --color-slate-50: #162038;
+  --color-slate-100: #1e293b;
+  --color-slate-200: #263248;
+  --color-slate-300: #3b4a63;
+  --color-slate-400: #7c8aa0;
+  --color-slate-500: #94a3b8;
+  --color-slate-600: #aab6c8;
+  --color-slate-700: #cbd5e1;
+  --color-slate-800: #e2e8f0;
+  --color-slate-900: #f1f5f9;
+  --color-slate-950: #f8fafc;
+
+  --color-gray-50: #162038;
+  --color-gray-100: #1e293b;
+  --color-gray-300: #3b4a63;
+  --color-gray-500: #94a3b8;
+  --color-gray-600: #aab6c8;
+  --color-gray-700: #cbd5e1;
+  --color-gray-900: #f1f5f9;
+}
+
+/* Cartões e menus brancos. */
+.dark .bg-white {
+  background-color: var(--card);
+}
+
+/* Botões/etiquetas escuros com texto branco (filtros ativos). */
+.dark .bg-slate-900 {
+  background-color: #334155;
+}
+
+/* Azul: textos mais claros e fundos suaves translúcidos. */
+.dark .bg-blue-50,
+.dark .hover\:bg-blue-50:hover {
+  background-color: rgb(59 130 246 / 0.14);
+}
+.dark .text-blue-700 {
+  color: #93c5fd;
+}
+.dark .text-blue-600 {
+  color: #60a5fa;
+}
+.dark .hover\:text-blue-800:hover {
+  color: #bfdbfe;
+}
+.dark .hover\:border-blue-200:hover {
+  border-color: rgb(96 165 250 / 0.4);
+}
+.dark .ring-blue-200 {
+  --tw-ring-color: rgb(96 165 250 / 0.35);
+}
+
+/* Âmbar. */
+.dark .bg-amber-50 {
+  background-color: rgb(245 158 11 / 0.12);
+}
+.dark .text-amber-700 {
+  color: #fcd34d;
+}
+.dark .text-amber-800 {
+  color: #fde68a;
+}
+.dark .border-amber-200 {
+  border-color: rgb(245 158 11 / 0.35);
+}
+.dark .ring-amber-200 {
+  --tw-ring-color: rgb(245 158 11 / 0.35);
+}
+
+/* Verde. */
+.dark .bg-emerald-50,
+.dark .bg-emerald-100 {
+  background-color: rgb(16 185 129 / 0.15);
+}
+.dark .text-emerald-700 {
+  color: #6ee7b7;
+}
+.dark .text-emerald-600 {
+  color: #34d399;
+}
+
+/* Rosa. */
+.dark .bg-rose-50 {
+  background-color: rgb(244 63 94 / 0.14);
+}
+.dark .text-rose-700 {
+  color: #fda4af;
+}
+
+/* Vermelho. */
+.dark .bg-red-50,
+.dark .bg-red-100 {
+  background-color: rgb(239 68 68 / 0.15);
+}
+.dark .text-red-700,
+.dark .text-red-600 {
+  color: #fca5a5;
+}
+.dark .ring-red-200 {
+  --tw-ring-color: rgb(239 68 68 / 0.35);
 }

@@ -49,7 +49,8 @@ function formatMatchDate(date: string | null) {
 }
 
 export function NextMatch({ match }: NextMatchProps) {
-  const fcPortoIsHome = match.venue === "home";
+  // Em campo neutro, o FC Porto aparece primeiro (como no MatchCard).
+  const fcPortoIsHome = match.venue !== "away";
 
   const homeTeam = fcPortoIsHome ? "FC Porto" : match.opponent;
   const awayTeam = fcPortoIsHome ? match.opponent : "FC Porto";
