@@ -1598,6 +1598,7 @@ penaltyShootout: {
     score: null,
     goals: [],
     fcPortoCrest: "https://crests.football-data.org/503.png",
+    opponentCrest: "/logos/mafra.png",
   },
 
 ];
