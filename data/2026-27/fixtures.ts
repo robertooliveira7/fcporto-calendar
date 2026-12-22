@@ -1586,4 +1586,18 @@ penaltyShootout: {
     opponentCrest: "/logos/ud-leiria.png",
     },
 
+      {
+    id: "taca-portugal-2026-27-r6-fc-porto-mafra",
+    opponent: "CD Mafra",
+    competition: "taca-portugal",
+    round: "Quartos de final",
+    date: null,
+    stadium: "Estádio do Dragão",
+    venue: "home",
+    status: "scheduled",
+    score: null,
+    goals: [],
+    fcPortoCrest: "https://crests.football-data.org/503.png",
+  },
+
 ];
