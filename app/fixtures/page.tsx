@@ -1,6 +1,8 @@
 import { FixturesList } from "@/components/match/FixturesList";
 import { getAllFixtures } from "@/services/matches";
 
+export const dynamic = "force-dynamic";
+
 export default async function FixturesPage() {
   const fixtures = await getAllFixtures();
 
