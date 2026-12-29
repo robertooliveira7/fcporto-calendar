@@ -876,7 +876,55 @@ export const FIXTURES: Match[] = [
     venue: "home",
     status: "scheduled",
     score: null,
-    goals: [],
+    goals: [
+
+     {
+        team: "fc-porto",
+        scorer: "Samu",
+        minute: "12",
+        penalty: false,
+        assist: "Gabri Veiga",
+      },
+      {
+        team: "opponent",
+        scorer: "Njoya Abdel",
+        minute: "20",
+        penalty: false,
+      },
+{
+        team: "fc-porto",
+        scorer: "Borja Sainz",
+        minute: "32",
+        penalty: false,
+      },
+
+      {
+        team: "fc-porto",
+        scorer: "Jan Bednarek",
+        minute: "49",
+        penalty: false,
+        assist: "Gabri Veiga"
+       },
+       
+    ],
+    played: [
+      "Diogo Costa",
+      "Alberto Costa",
+      "Jakub Kiwior",
+      "Jan Bednarek",
+      "Zaidu Sanusi",
+      "Pablo Rosario",
+      "Gabri Veiga",
+      "Victor Froholdt",
+      "Borja Sainz",
+      "Samu",
+      "Pepê",
+      "Martim Fernandes",
+      "Hwang Inbeom",
+      "Seko Fofana",
+      "André Silva",
+      "Oskar Pietuszewski", 
+    ],
   },
   {
     id: "liga-2026-27-j17-braga-fc-porto",
