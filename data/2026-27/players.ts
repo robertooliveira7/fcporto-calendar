@@ -5,7 +5,7 @@ import type { Player } from "@/types/player";
 // - "aliases" são outras formas de escrever o nome que também são aceites
 //   (sem acentos nem maiúsculas, "Pepê" e "pepe" já são o mesmo nome).
 // - "active: false" mantém o jogador nas estatísticas, mas assinala que
-//   já não faz parte do plantel.
+//   já não faz parte do plantel (saiu ou está emprestado).
 // Mantém cada jogador numa só linha: os comandos golos.mjs e jogaram.mjs
 // leem este ficheiro para validar os nomes.
 export const PLAYERS: Player[] = [
@@ -22,7 +22,7 @@ export const PLAYERS: Player[] = [
   { id: "bednarek", name: "Jan Bednarek", number: 5, position: "DEF", aliases: ["Bednarek"] },
   { id: "smalling", name: "Chris Smalling", number: 6, position: "DEF", aliases: ["Smalling"] },
   { id: "nehuen-perez", name: "Nehuén Pérez", number: 18, position: "DEF" },
-  { id: "prpic", name: "Dominik Prpić", number: 21, position: "DEF", aliases: ["Prpić"] },
+  { id: "prpic", name: "Dominik Prpić", number: 21, position: "DEF", aliases: ["Prpić"], active: false },
   { id: "luis-gomes", name: "Luís Gomes", number: 64, position: "DEF" },
   { id: "zaidu", name: "Zaidu Sanusi", number: 12, position: "DEF", aliases: ["Zaidu", "Sanusi"] },
   { id: "joao-souza", name: "João Souza", number: 33, position: "DEF" },

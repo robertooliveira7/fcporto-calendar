@@ -27,6 +27,43 @@ const COLUMNS: { sort: PlayerSort; label: string; title?: string }[] = [
   { sort: "contributions", label: "G+A", title: "Golos + assistências" },
 ];
 
+// Jogadores que já não estão no plantel (active: false) ficam a cinzento com um
+// asterisco (*). Os que estão emprestados levam dois (**).
+const LOANED_PLAYER_IDS: ReadonlySet<string> = new Set(["prpic"]);
+
+const LEFT_LEGEND = "Já não está no clube";
+const LOAN_LEGEND = "Emprestado";
+
+type InactiveInfo = { id: string; active: boolean };
+
+function InactiveMark({ id, active }: InactiveInfo) {
+  if (active) return null;
+
+  const loaned = LOANED_PLAYER_IDS.has(id);
+  const legend = loaned ? LOAN_LEGEND : LEFT_LEGEND;
+
+  return (
+    <span title={legend} aria-label={legend}>
+      {loaned ? "**" : "*"}
+    </span>
+  );
+}
+
+function InactiveLegend({ players }: { players: InactiveInfo[] }) {
+  const inactive = players.filter((player) => !player.active);
+  const hasLeft = inactive.some((player) => !LOANED_PLAYER_IDS.has(player.id));
+  const hasLoaned = inactive.some((player) => LOANED_PLAYER_IDS.has(player.id));
+
+  if (!hasLeft && !hasLoaned) return null;
+
+  return (
+    <div className="mt-3 space-y-1 text-xs text-slate-400">
+      {hasLeft && <p>* {LEFT_LEGEND}</p>}
+      {hasLoaned && <p>** {LOAN_LEGEND}</p>}
+    </div>
+  );
+}
+
 const POSITION_LABELS: Record<PlayerPosition, string> = {
   GR: "GR",
   DEF: "Def.",
@@ -148,6 +185,7 @@ export default async function PlayersStatsPage({
                     className="px-4 py-3 text-left font-medium text-slate-900"
                   >
                     {player.name}
+                    <InactiveMark id={player.id} active={player.active} />
                     <span className="ml-2 text-xs font-normal text-slate-400">
                       {POSITION_LABELS[player.position]}
                     </span>
@@ -171,6 +209,8 @@ export default async function PlayersStatsPage({
           </table>
         </div>
       )}
+
+      <InactiveLegend players={players} />
 
       {goalkeepers.length > 0 && (
         <section className="mt-12">
@@ -212,6 +252,7 @@ export default async function PlayersStatsPage({
                       className="px-4 py-3 text-left font-medium text-slate-900"
                     >
                       {goalkeeper.name}
+                      <InactiveMark id={goalkeeper.id} active={goalkeeper.active} />
                     </th>
 
                     <td className="px-4 py-3 text-right">{goalkeeper.games}</td>
@@ -235,6 +276,8 @@ export default async function PlayersStatsPage({
             </table>
           </div>
 
+          <InactiveLegend players={goalkeepers} />
+
           <p className="mt-3 text-xs text-slate-400">
             Golos sofridos e clean sheets contam nos jogos em que jogou um só
             guarda-redes (incluem autogolos dos nossos jogadores).
@@ -251,7 +294,6 @@ export default async function PlayersStatsPage({
         jogos só contam nos jogos com a lista de jogadores preenchida (
         {result.matchesWithLineup} {result.matchesWithLineup === 1 ? "jogo" : "jogos"}
         ). Autogolos não contam para o marcador. G+A = golos + assistências.
-        Os jogadores esbatidos já não estão no clube.
       </p>
     </main>
   );
